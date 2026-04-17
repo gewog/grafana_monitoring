@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Prometheus metrics (self-monitoring)
+  - job_name: prometheus
+    static_configs:
+      - targets:
+          - prometheus:9090
+
+  # Future backend app metrics endpoint
+  # Exposes metrics from http://backend:8000/metrics
+  - job_name: backend
+    scrape_interval: 3s
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - backend:8000
